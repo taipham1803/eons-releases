@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eons — Earth History 3D: 4.5 billion years on one globe</title>
+<meta name="description" content="Travel from the Big Bang to today on an interactive 3D globe. Watch continents drift, dinosaurs roam and empires rise side by side. Lower the sea 120 m and walk across Ice Age land bridges. For iPhone and iPad.">
+<meta property="og:title" content="Eons — Earth History 3D">
+<meta property="og:description" content="4.5 billion years of Earth on one globe. Continents, life, civilizations and wars, all on one timeline.">
+<meta property="og:image" content="https://taipham1803.github.io/eons-releases/assets/hero.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#04090e">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/icon.png" alt="">Eons</a>
+    <div class="links">
+      <a href="#time">Time</a>
+      <a href="#sea">Sea level</a>
+      <a href="#history">History</a>
+      <a href="#pricing">Pricing</a>
+      <a href="guide/">Guide</a>
+      <a class="btn small app-store-link" href="#download">Get the app</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <img class="poster" src="assets/hero.jpg" alt="">
+  <video autoplay muted loop playsinline preload="metadata" poster="assets/hero.jpg" id="heroVideo">
+    <source src="assets/hero.mp4" type="video/mp4">
+  </video>
+  <div class="content">
+    <span class="eyebrow">For iPhone &amp; iPad</span>
+    <h1>4.5 billion years.<br><span class="grad">One globe.</span></h1>
+    <p class="lead">Drag a single timeline from the Big Bang to today. Watch continents drift, life evolve and empires rise on the same 3D Earth. Then drain the oceans and walk to America.</p>
+    <div class="cta">
+      <a class="btn app-store-link" href="#download">Download on the App Store</a>
+      <a class="btn ghost" href="#trailer">Watch the trailer</a>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll back in time ↓</div>
+</header>
+
+<main>
+<section id="trailer">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="tag">Trailer</span>
+      <h2>From Pangaea <span class="grad">to Pearl Harbor</span></h2>
+    </div>
+    <div class="trailer reveal">
+      <video controls playsinline preload="none" poster="assets/pangaea.jpg">
+        <source src="assets/trailer.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+<section id="time">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="tag">Time Machine</span>
+      <h2>All of time on <span class="grad">one slider</span></h2>
+      <p class="sub">Deep time is compressed and recent history is stretched out, so the Cambrian explosion and the fall of Rome are both a thumb's width away.</p>
+      <div class="timeline-strip" id="strip"></div>
+      <div class="timeline-labels"><span>Big Bang</span><span>Earth forms</span><span>Dinosaurs</span><span>Ice Age</span><span>Pyramids</span><span>Today</span></div>
+    </div>
+
+    <div class="feature reveal">
+      <div class="media"><img src="assets/pangaea.jpg" alt="The supercontinent Pangaea 250 million years ago" loading="lazy"></div>
+      <div>
+        <span class="tag">Continents</span>
+        <h3>Watch Pangaea break apart.</h3>
+        <p>109 reconstructed maps of the Earth's surface, from 540 million years ago to today, blend smoothly as you scrub. Coastlines, mountains and ocean depth come from published paleogeography, not guesswork.</p>
+        <ul class="ticks">
+          <li>PALEOMAP PaleoDEMs by Scotese &amp; Wright (2018)</li>
+          <li>Time warp up to ×10 million years per second</li>
+          <li>Mountain view: see the Himalaya rise as India hits Asia</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature flip reveal">
+      <div class="media"><img src="assets/trex.jpg" alt="Tyrannosaurus and Triceratops herds on the Late Cretaceous globe" loading="lazy"></div>
+      <div>
+        <span class="tag">Life</span>
+        <h3>150 species, where and when they lived.</h3>
+        <p>Trilobites, Dimetrodon, T. rex, Triceratops, mammoths and our own ancestors walk, swim and fly at the fossil sites where they were found, moved to where those places were at the time.</p>
+        <ul class="ticks">
+          <li>Fossil sites rotated with the GPlates plate model</li>
+          <li>Tap any animal for size, diet, facts and sources</li>
+          <li>Animals are shown much larger than life (not to scale)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sea">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="tag">Sea Level lab</span>
+      <h2>Drain the oceans. <span class="grad">Walk to America.</span></h2>
+      <p class="sub">20,000 years ago so much water was locked in ice that the sea stood about 120 m lower. Drag the divider: Southeast Asia's drowned plain, Sundaland, comes back to life.</p>
+    </div>
+    <div class="compare reveal" id="cmp">
+      <img src="assets/sundaland_today.jpg" alt="Southeast Asia today">
+      <img class="after" src="assets/sundaland.jpg" alt="Southeast Asia with the sea 120 m lower">
+      <span class="lbl l">Today</span><span class="lbl r">−120 m (Ice Age)</span>
+      <div class="handle"></div>
+    </div>
+    <div class="feature reveal">
+      <div class="media"><img src="assets/beringia_walk.jpg" alt="A walking route from Siberia to Alaska across Beringia" loading="lazy"></div>
+      <div>
+        <span class="tag">Land bridges</span>
+        <h3>Tap two places. Eons finds a way on foot.</h3>
+        <p>Coastlines are computed live from NOAA seafloor data. Beringia, Doggerland, Sundaland and Sahul light up as they surface, and the pathfinder walks you across them, avoiding mountains and ice.</p>
+        <ul class="ticks">
+          <li>Sea level from −200 m to +80 m</li>
+          <li>"All the ice melts": about +65 m, and Florida is gone</li>
+          <li>Siberia → Alaska ≈ 830 km, about six weeks on foot</li>
+        </ul>
+      </div>
+    </div>
+    <div class="feature flip reveal">
+      <div class="media"><img src="assets/iceage.jpg" alt="Ice sheets over North America and Europe at the Last Glacial Maximum" loading="lazy"></div>
+      <div>
+        <span class="tag">Ice Age lab</span>
+        <h3>Grow the ice sheets, lower the sea.</h3>
+        <p>Pile up ice on land and see where it really grew: three-kilometre domes over Canada and Scandinavia, while dry Beringia stayed ice-free. The sea falls to match, using the real shape of the ocean floor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="history">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="tag">Human history</span>
+      <h2>Every civilization, <span class="grad">at the same moment</span></h2>
+      <p class="sub">Stop at 1000 BCE and see Egypt, the Zhou dynasty, the Olmec, Phoenician traders and the Kingdom of Kush on the same planet, each with its own low-poly city, monuments and people.</p>
+    </div>
+    <div class="sims">
+      <div class="sim reveal"><span class="free">FREE</span><img src="assets/egypt.jpg" alt="" loading="lazy"><div class="cap"><b>Ancient Egypt</b><small>Pyramids, temples and the Nile, from Narmer to Cleopatra.</small></div></div>
+      <div class="sim reveal"><span class="free">FREE</span><img src="assets/silk.jpg" alt="" loading="lazy"><div class="cap"><b>The Silk Road</b><small>Camel caravans crossing the Pamirs.</small></div></div>
+      <div class="sim reveal"><img src="assets/bce1000.jpg" alt="" loading="lazy"><div class="cap"><b>The world in 1000 BCE</b><small>24 civilizations, from Sumer to the Aztecs.</small></div></div>
+      <div class="sim reveal"><img src="assets/india.jpg" alt="" loading="lazy"><div class="cap"><b>Tectonics</b><small>India hits Asia and lifts the Himalaya.</small></div></div>
+      <div class="sim reveal"><img src="assets/mammoth.jpg" alt="" loading="lazy"><div class="cap"><b>Ice Age giants</b><small>Mammoths and steppe bison on Beringia.</small></div></div>
+      <div class="sim reveal"><span class="free">FREE</span><img src="assets/hero.jpg" alt="" loading="lazy"><div class="cap"><b>13 wars</b><small>Troy, the Crusades, both World Wars: moving front lines and key battles.</small></div></div>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><b class="grad">13.8 B</b><span>years on one timeline</span></div>
+      <div class="stat"><b class="grad">150</b><span>prehistoric species</span></div>
+      <div class="stat"><b class="grad">24</b><span>civilizations in 3D</span></div>
+      <div class="stat"><b class="grad">13</b><span>wars, 117 phases</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="tag">Fair pricing</span>
+      <h2>Start free. <span class="grad">Keep it forever.</span></h2>
+      <p class="sub">Free features stay free in every update. One purchase unlocks everything on all your devices, with Family Sharing.</p>
+    </div>
+    <div class="plans">
+      <div class="plan reveal">
+        <h3>Free</h3>
+        <div class="price">$0</div>
+        <div class="note">With ads</div>
+        <ul class="ticks">
+          <li>The whole timeline and globe</li>
+          <li>Sea Level lab with presets and land bridges</li>
+          <li>Egypt, Rome, the Silk Road and the Trojan War</li>
+          <li>Time warp up to ×1,000</li>
+        </ul>
+      </div>
+      <div class="plan best reveal">
+        <span class="ribbon">BEST VALUE</span>
+        <h3>Pro Lifetime</h3>
+        <div class="price">$9.99 <small>once</small></div>
+        <div class="note">Pay once, keep forever</div>
+        <ul class="ticks">
+          <li>All 150 species, 24 civilizations, 13 wars</li>
+          <li>Walk from A to B across land bridges</li>
+          <li>Custom ice volumes, time warp ×10M</li>
+          <li>No ads, every future update</li>
+        </ul>
+      </div>
+      <div class="plan reveal">
+        <h3>Pro Yearly</h3>
+        <div class="price">$7.99 <small>/ year</small></div>
+        <div class="note">7-day free trial</div>
+        <ul class="ticks">
+          <li>Everything in Pro</li>
+          <li>Cancel any time</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap" style="max-width:820px">
+    <h2 class="center reveal">Questions</h2>
+    <details class="reveal"><summary>How accurate is it?</summary><p>Present-day terrain and seafloor come from NOAA ETOPO1. Ancient geography comes from the PALEOMAP reconstructions (Scotese &amp; Wright 2018). Fossil sites are moved with the GPlates plate model. Every species, civilization, route and war cites its sources in the app. Where historians disagree, or where legend and history mix (the Trojan War, Xia dynasty), the app says so. Animals and buildings are drawn far larger than life so you can see them from orbit.</p></details>
+    <details class="reveal"><summary>Which devices are supported?</summary><p>iPhone and iPad with iOS / iPadOS 18 or later, and Macs with Apple silicon. Graphics quality adapts to your device and can be changed in Settings.</p></details>
+    <details class="reveal"><summary>Does it work offline?</summary><p>Yes. Everything runs on your device. No account is needed.</p></details>
+    <details class="reveal"><summary>I bought Pro on another device. How do I get it back?</summary><p>Open Settings → Restore purchases with the same Apple Account. Purchases are shared with your Family Sharing group.</p></details>
+    <details class="reveal"><summary>What data do you collect?</summary><p>No account and no personal data. The free version shows ads from Google AdMob (with consent where required) and the app sends anonymous crash reports. Read the <a href="privacy/">privacy policy</a>.</p></details>
+  </div>
+</section>
+
+<section id="download" class="center">
+  <div class="wrap reveal">
+    <img src="assets/icon.png" alt="" style="width:120px;height:120px;border-radius:28px;margin:0 auto 24px;box-shadow:0 20px 60px rgba(91,227,255,.35)">
+    <h2>The whole story of Earth, <span class="grad">in your hand.</span></h2>
+    <p class="sub" style="margin:0 auto 30px">Free on the App Store for iPhone and iPad.</p>
+    <a class="btn app-store-link" href="#download">Download on the App Store</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Tai Pham</span>
+    <div class="links">
+      <a href="guide/">User guide</a>
+      <a href="support/">Support</a>
+      <a href="privacy/">Privacy</a>
+      <a href="terms/">Terms</a>
+      <a href="attribution/">Credits</a>
+      <a href="mailto:codedesigndev@gmail.com">codedesigndev@gmail.com</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const APP_STORE_URL = "";
+if (APP_STORE_URL) document.querySelectorAll(".app-store-link").forEach(a => a.href = APP_STORE_URL);
+
+// Twinkling stars
+(() => {
+  const c = document.getElementById("stars"), g = c.getContext("2d");
+  let stars = [], w, h, dpr;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function size() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    w = c.width = innerWidth * dpr; h = c.height = innerHeight * dpr;
+    c.style.width = innerWidth + "px"; c.style.height = innerHeight + "px";
+    stars = Array.from({ length: Math.round(innerWidth * innerHeight / 6000) }, () => ({
+      x: Math.random() * w, y: Math.random() * h, r: (Math.random() * 1.1 + 0.3) * dpr, p: Math.random() * 6.28, s: 0.4 + Math.random() * 1.6, z: Math.random()
+    }));
+  }
+  function draw(t) {
+    g.clearRect(0, 0, w, h);
+    const sy = scrollY * dpr;
+    for (const s of stars) {
+      g.globalAlpha = reduce ? 0.7 : 0.45 + 0.45 * Math.sin(t / 1000 * s.s + s.p);
+      const y = ((s.y - sy * s.z * 0.15) % h + h) % h;
+      g.fillStyle = "#fff"; g.beginPath(); g.arc(s.x, y, s.r, 0, 6.283); g.fill();
+    }
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  addEventListener("resize", size); size(); requestAnimationFrame(draw);
+})();
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.15 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+const hv = document.getElementById("heroVideo");
+hv.addEventListener("error", () => hv.remove(), true);
+
+// Geologic time strip, on the app's piecewise scale
+(() => {
+  const bands = [["#1e1e3c", 7], ["#ae027e", 3], ["#f0047f", 3], ["#f73563", 6], ["#99c08d", 23], ["#67c5ca", 10], ["#f2f91d", 10], ["#ffe619", 10], ["#c7a37a", 5], ["#e6b87a", 13], ["#d9a35e", 10]];
+  const s = document.getElementById("strip");
+  bands.forEach(([c, w]) => { const e = document.createElement("span"); e.style.background = c; e.style.flex = w; s.appendChild(e); });
+})();
+
+// Before / after sea level
+(() => {
+  const box = document.getElementById("cmp"), after = box.querySelector(".after"), handle = box.querySelector(".handle");
+  let auto = true, t0 = performance.now();
+  function set(u) { u = Math.min(Math.max(u, 0.02), 0.98); after.style.clipPath = `inset(0 0 0 ${u * 100}%)`; handle.style.left = u * 100 + "%"; }
+  function move(e) { const r = box.getBoundingClientRect(); auto = false; set((e.clientX - r.left) / r.width); }
+  box.addEventListener("pointerdown", e => { box.setPointerCapture(e.pointerId); move(e); });
+  box.addEventListener("pointermove", e => { if (e.buttons) move(e); });
+  (function tick(t) { if (!auto) return; set(0.5 + 0.35 * Math.sin((t - t0) / 1400)); requestAnimationFrame(tick); })(t0);
+})();
+</script>
+</body>
+</html>
